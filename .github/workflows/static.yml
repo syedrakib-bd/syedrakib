@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+  
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="bn" lang="bn">
+<head>
+  <title>জাতীয় বিশ্ববিদ্যালয় রেজাল্ট চেক</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <style type="text/css">
+    body { font-family: 'Noto Sans Bengali', sans-serif; background-color: #f9fafb; text-align: center; margin: 50px; }
+    h2 { color: #0a66c2; }
+    input, button { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+    button { background-color: #0a66c2; color: white; cursor: pointer; }
+    button:hover { background-color: #004080; }
+    #result { margin-top: 20px; }
+  </style>
+</head>
+
+<body>
+  <h2>🎓 জাতীয় বিশ্ববিদ্যালয় রেজাল্ট চেক</h2>
+  <p>রেজিস্ট্রেশন/রোল এবং সাল লিখে রেজাল্ট দেখুন</p>
+
+  <form id="resultForm" action="#" method="get">
+    <input type="text" id="regOrRoll" name="regOrRoll" placeholder="রোল বা রেজিস্ট্রেশন নম্বর" required="required" /><br />
+    <input type="text" id="year" name="year" placeholder="পরীক্ষার সাল (যেমন ২০২৩)" required="required" /><br />
+    <button type="submit">রেজাল্ট দেখুন</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script type="text/javascript">
+    document.getElementById("resultForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      var reg = document.getElementById("regOrRoll").value.trim();
+      var year = document.getElementById("year").value.trim();
+      var resultDiv = document.getElementById("result");
+
+      if(reg === "" || year === "") {
+        resultDiv.innerHTML = '<span style="color:red;">⚠️ রেজিস্ট্রেশন/রোল এবং সাল উভয়ই অবশ্যই দিতে হবে।</span>';
+        return;
+      }
+
+      // NU অফিসিয়াল রেজাল্ট পেজে iframe
+      var url = 'https://www.nu.ac.bd/results/show.php?reg_no=' + encodeURIComponent(reg) + '&exam_year=' + encodeURIComponent(year);
+      resultDiv.innerHTML = '<iframe src="' + url + '" width="100%" height="600" style="border:none;"></iframe>';
+    }, false);
+  </script>
+</body>
+</html>
